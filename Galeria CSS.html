@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo · Minimalista e Interactivo</title>
+    <style>
+        /* ═══════════════════════════════════════════════════════════
+        Ronda 1 · la caja   → box-sizing, padding, borde, aire
+        Ronda 2 · Flexbox   → el nav en una fila (1D)
+        Ronda 3 · Grid      → la galería en cuadrícula responsiva (2D)
+        Ronda 4 · el ojo    → jerarquía tipográfica, color, contraste
+        ═══════════════════════════════════════════════════════════ */
+
+        /* --- Ronda 1: la caja y el aire --- */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 0;
+            background: #f4f5f7;
+            color: #1f2430;
+            padding: 22px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e3e6ea;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 14px;
+            position: relative;
+            transition: transform 0.15s, box-shadow 0.2s, background-color 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .thumb {
+            height: 150px;
+            border-radius: 10px;
+            background: #e9ecf1;
+            margin-bottom: 12px;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 10px;
+        }
+
+        .site-foot {
+            color: #8a94a3;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        /* --- Ronda 2: Flexbox (nav) --- */
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border: 1px solid #e3e6ea;
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            transition: background-color 0.3s, border-color 0.3s;
+            flex-wrap: wrap; 
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 19px;
+            color: #4f46e5;
+        }
+
+        .nav a {
+            color: #5b6675;
+            transition: color 0.2s;
+        }
+        
+        .nav a:hover {
+            color: #4f46e5;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+
+        /* --- Ronda 3: Grid (galería) --- */
+
+        #galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            padding: 0;
+        }
+
+
+        /* --- Ronda 4: el ojo (color + tipografía) --- */
+
+        h1 {
+            font-size: 34px;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin: 0 0 4px;
+        }
+
+        .intro {
+            color: #6b7280;
+            font-size: 16px;
+            margin: 0 0 22px;
+        }
+
+        /* Barra de filtros por categorías */
+        .categorias-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap; 
+        }
+
+        .btn-cat {
+            background: #ffffff;
+            border: 1px solid #e3e6ea;
+            color: #5b6675;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-cat:hover {
+            background: #eef0ff;
+            color: #4f46e5;
+            border-color: #c7d2fe;
+        }
+
+        .btn-cat.active {
+            background: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+        }
+
+        .card h2 {
+            font-size: 16px;
+            margin: 0 0 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 44px;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.45;
+            margin: 0 0 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 57px;
+        }
+
+        /* 🆕 Estilos minimalistas para el bloque de calificación */
+        .card-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: #4b5563;
+            margin-bottom: 12px;
+        }
+
+        .stars {
+            color: #fbbf24; /* Color dorado para la estrella */
+            font-weight: bold;
+        }
+
+        .review-count {
+            color: #9ca3af;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #4f46e5;
+            background: #eef0ff;
+            padding: 4px 11px;
+            border-radius: 999px;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(31, 36, 48, 0.12);
+        }
+
+        /* Estilos del botón de tema y botón de menú */
+        #tema, .btn-menu {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        #tema:hover, .btn-menu:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-menu {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Botón de Like con SVG y Alineación Perfecta */
+        .btn-like {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            display: inline-flex;  
+            align-items: center;
+            justify-content: center;
+            width: 34px;          
+            height: 34px;         
+            outline: none;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-like svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: #94a3b8; 
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transform: rotate(0deg); 
+            transition: stroke 0.25s, fill 0.25s;
+        }
+
+        .btn-like:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-like:hover svg {
+            stroke: #64748b;
+        }
+
+        .btn-like.liked svg {
+            stroke: #ef4444; 
+            fill: #ef4444;
+            animation: popMinimal 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .btn-like.unliked svg {
+            animation: breakHeart 0.45s ease-in-out forwards;
+        }
+
+        @keyframes popMinimal {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes breakHeart {
+            0% {
+                transform: scale(1) rotate(0deg);
+                stroke: #ef4444;
+                fill: #ef4444;
+            }
+            25% {
+                transform: rotate(-12deg) scale(0.95);
+                filter: drop-shadow(-2px 2px 0px rgba(239, 68, 68, 0.3));
+            }
+            60% {
+                transform: rotate(12deg) scale(0.9);
+                filter: drop-shadow(2px 2px 0px rgba(239, 68, 68, 0.15));
+            }
+            100% {
+                transform: scale(1) rotate(0deg); 
+                stroke: #94a3b8;
+                fill: none;
+                filter: none;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .btn-menu {
+                display: inline-flex; 
+            }
+
+            .nav-links {
+                display: none; 
+                width: 100%;
+                flex-direction: column;
+                gap: 14px;
+                padding-top: 14px;
+                margin-top: 14px;
+                border-top: 1px solid #e3e6ea;
+                order: 3; 
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+        }
+
+        /* --- Estilos para Modo Oscuro (body.oscuro) --- */
+        body.oscuro {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        body.oscuro .nav,
+        body.oscuro .card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        body.oscuro .nav a {
+            color: #94a3b8;
+        }
+        
+        body.oscuro .nav a:hover {
+            color: #c7d2fe;
+        }
+
+        body.oscuro .intro,
+        body.oscuro .card p {
+            color: #94a3b8;
+        }
+
+        /* 🆕 Estilos del rating adaptados al modo oscuro */
+        body.oscuro .card-rating {
+            color: #e5e7eb;
+        }
+
+        body.oscuro .review-count {
+            color: #6b7280;
+        }
+
+        body.oscuro .site-foot {
+            color: #64748b;
+        }
+
+        body.oscuro #tema, body.oscuro .btn-menu {
+            background: #334155;
+            border-color: #475569;
+            color: #f8fafc;
+        }
+
+        body.oscuro #tema:hover, body.oscuro .btn-menu:hover {
+            background: #475569;
+        }
+
+        body.oscuro .tag {
+            background: #312e81;
+            color: #c7d2fe;
+        }
+        
+        body.oscuro .btn-like svg {
+            stroke: #475569; 
+        }
+        body.oscuro .btn-like:hover svg {
+            stroke: #94a3b8;
+        }
+
+        body.oscuro .btn-cat {
+            background: #1e293b;
+            border-color: #334155;
+            color: #94a3b8;
+        }
+        body.oscuro .btn-cat:hover {
+            background: #312e81;
+            color: #c7d2fe;
+            border-color: #4f46e5;
+        }
+        body.oscuro .btn-cat.active {
+            background: #4f46e5;
+            color: #ffffff;
+            border-color: #4f46e5;
+        }
+
+        @media (max-width: 680px) {
+            body.oscuro .nav-links {
+                border-color: #334155;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-head">
+        <nav class="nav">
+            <span class="logo">&#9672; Catálogo</span>
+            
+            <ul class="nav-links" id="menu-sitio">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Productos</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="tema" title="Cambiar tema">&#127769; Tema</button>
+                <button class="btn-menu" id="boton-menu" aria-label="Abrir menú">
+                    <span>Menú</span>
+                    <small>▼</small>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Nuestros productos</h1>
+        <p class="intro">Catálogo dinámico inteligente con calificaciones y conversión de divisas en vivo.</p>
+
+        <div class="categorias-container">
+            <button class="btn-cat active" data-target="todos">Todos</button>
+            <button class="btn-cat" data-target="electronics">Electrónicos</button>
+            <button class="btn-cat" data-target="jewelery">Joyería</button>
+            <button class="btn-cat" data-target="men's clothing">Ropa de Hombre</button>
+            <button class="btn-cat" data-target="women's clothing">Ropa de Mujer</button>
+        </div>
+
+        <div id="galeria"></div>
+    </main>
+
+    <footer class="site-foot">&copy; 2026 · Catálogo · Programación Web · URL</footer>
+
+    <script>
+        // 1. Alternar modo oscuro
+        const botonTema = document.querySelector('#tema');
+        botonTema.addEventListener('click', () => {
+            document.body.classList.toggle('oscuro');
+        });
+
+        // Inyección de la galería dinámica con datos de Rating
+        const contenedorGaleria = document.querySelector('#galeria');
+
+        async function cargarProductos() {
+            try {
+                // Fetch de divisas en tiempo real
+                const respuestaDivisa = await fetch('https://open.er-api.com/v6/latest/USD');
+                const datosDivisa = await respuestaDivisa.json();
+                const tasaCambioGTQ = datosDivisa.rates ? datosDivisa.rates.GTQ : 7.75; 
+
+                // Fetch de productos
+                const respuestaProductos = await fetch('https://fakestoreapi.com/products');
+                const productos = await respuestaProductos.json();
+                
+                contenedorGaleria.innerHTML = '';
+
+                productos.forEach(producto => {
+                    const precioEnQuetzales = (producto.price * tasaCambioGTQ).toFixed(2);
+
+                    const tarjeta = document.createElement('div');
+                    tarjeta.classList.add('card');
+                    tarjeta.dataset.categoria = producto.category;
+
+                    // ⚡ Extraemos de forma segura los atributos de producto.rating
+                    const calificacion = producto.rating ? producto.rating.rate : 0;
+                    const cantidadCalificaciones = producto.rating ? producto.rating.count : 0;
+
+                    tarjeta.innerHTML = `
+                        <div class="thumb" style="background-image: url('${producto.image}')"></div>
+                        <h2>${producto.title}</h2>
+                        <p>${producto.description}</p>
+                        
+                        <!-- 🆕 Contenedor que pinta la calificación y conteo de votos -->
+                        <div class="card-rating">
+                            <span class="stars">★ ${calificacion}</span>
+                            <span class="review-count">(${cantidadCalificaciones} opiniones)</span>
+                        </div>
+
+                        <div class="card-meta">
+                            <span class="tag">Q${Number(precioEnQuetzales).toLocaleString('es-GT')}</span>
+                            <button class="btn-like" aria-label="Dar me gusta" data-liked="false">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                    
+                    contenedorGaleria.appendChild(tarjeta);
+                });
+
+                inicializarLikes();
+
+            } catch (error) {
+                console.error("Error cargando los datos:", error);
+                contenedorGaleria.innerHTML = `<p>Error al cargar el catálogo. Inténtalo más tarde.</p>`;
+            }
+        }
+
+        cargarProductos();
+
+
+        // 2. Lógica de Likes
+        function inicializarLikes() {
+            const botonesLike = document.querySelectorAll('.btn-like');
+
+            botonesLike.forEach(boton => {
+                boton.addEventListener('click', () => {
+                    const estaActivo = boton.dataset.liked === "true";
+                    const nuevoEstado = !estaActivo;
+                    boton.dataset.liked = nuevoEstado.toString();
+
+                    if (nuevoEstado) {
+                        boton.classList.remove('unliked');
+                        boton.classList.add('liked');
+                    } else {
+                        boton.classList.remove('liked');
+                        boton.classList.add('unliked');
+                        
+                        boton.addEventListener('animationend', () => {
+                            if (boton.dataset.liked === "false") {
+                                boton.classList.remove('unliked');
+                            }
+                        }, { once: true });
+                    }
+                });
+            });
+        }
+
+        // 3. Lógica para filtrar las tarjetas por categoría
+        const botonesCategoria = document.querySelectorAll('.btn-cat');
+        
+        botonesCategoria.forEach(boton => {
+            boton.addEventListener('click', () => {
+                document.querySelector('.btn-cat.active').classList.remove('active');
+                boton.classList.add('active');
+
+                const filtroSeleccionado = boton.dataset.target;
+                const tarjetas = document.querySelectorAll('.card'); 
+
+                tarjetas.forEach(tarjeta => {
+                    const categoriaTarjeta = tarjeta.dataset.categoria;
+                    
+                    if (filtroSeleccionado === 'todos' || categoriaTarjeta === filtroSeleccionado) {
+                        tarjeta.style.display = ''; 
+                    } else {
+                        tarjeta.style.display = 'none'; 
+                    }
+                });
+            });
+        });
+
+        // 4. Lógica del menú móvil
+        const botonMenu = document.querySelector('#boton-menu');
+        const menuSitio = document.querySelector('#menu-sitio');
+
+        botonMenu.addEventListener('click', () => {
+            menuSitio.classList.toggle('open');
+            
+            const flecha = botonMenu.querySelector('small');
+            if (menuSitio.classList.contains('open')) {
+                flecha.textContent = '▲';
+            } else {
+                flecha.textContent = '▼';
+            }
+        });
+    </script>
+</body>
+
+</html>
